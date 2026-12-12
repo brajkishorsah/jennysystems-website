@@ -31,11 +31,35 @@ document.addEventListener("DOMContentLoaded", function () {
     el.textContent = new Date().getFullYear();
   });
 
-  /* Mobile tab bar: bring the active tab into view */
-  var tabs = document.getElementById("main-nav");
-  var activeTab = tabs && tabs.querySelector("a.active");
-  if (activeTab && tabs.scrollWidth > tabs.clientWidth) {
-    tabs.scrollLeft = activeTab.offsetLeft - (tabs.clientWidth - activeTab.offsetWidth) / 2;
+  /* Mobile menu: hamburger opens a dropdown card */
+  var toggle = document.querySelector(".nav-toggle");
+  var nav = document.getElementById("main-nav");
+  if (toggle && nav) {
+    function setMenu(open) {
+      nav.classList.toggle("open", open);
+      toggle.classList.toggle("open", open);
+      toggle.setAttribute("aria-expanded", open ? "true" : "false");
+      toggle.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+    }
+    toggle.addEventListener("click", function (event) {
+      event.stopPropagation();
+      setMenu(!nav.classList.contains("open"));
+    });
+    nav.addEventListener("click", function (event) {
+      if (event.target.closest("a")) setMenu(false);
+    });
+    document.addEventListener("click", function (event) {
+      if (!nav.contains(event.target)) setMenu(false);
+    });
+    document.addEventListener("keydown", function (event) {
+      if (event.key === "Escape" && nav.classList.contains("open")) {
+        setMenu(false);
+        toggle.focus();
+      }
+    });
+    window.addEventListener("resize", function () {
+      if (window.innerWidth > 800) setMenu(false);
+    });
   }
 
   /* Contact form: opens the visitor's email app with the message filled in,

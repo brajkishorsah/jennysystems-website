@@ -16,7 +16,8 @@
 
 *, *::before, *::after { box-sizing: border-box; }
 
-html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+html {
+  scroll-padding-top: 96px; scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
 
 body {
   margin: 0;
@@ -50,15 +51,20 @@ a { color: inherit; }
 
 header {
   position: sticky;
-  top: 0;
+  top: 12px;
   z-index: 100;
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 20px;
-  padding: 16px 8%;
-  background: rgba(255, 255, 255, 0.97);
-  border-bottom: 1px solid var(--line);
+  margin: 12px 4% 0;
+  padding: 12px 22px;
+  background: rgba(255, 255, 255, 0.82);
+  -webkit-backdrop-filter: saturate(180%) blur(14px);
+  backdrop-filter: saturate(180%) blur(14px);
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  border-radius: 18px;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.08);
 }
 
 .brand {
@@ -107,6 +113,35 @@ nav a.nav-contact {
   border-radius: 6px;
 }
 nav a.nav-contact:hover { background: #333333; }
+
+.nav-toggle {
+  display: none;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  background: var(--white);
+  border: 1.5px solid var(--line);
+  border-radius: 10px;
+  cursor: pointer;
+  position: relative;
+  transition: border-color 0.2s;
+}
+.nav-toggle:hover, .nav-toggle.open { border-color: var(--black); }
+.nav-toggle .bar {
+  position: absolute;
+  left: 12px;
+  right: 12px;
+  height: 2px;
+  background: var(--black);
+  border-radius: 2px;
+  transition: transform 0.25s ease, opacity 0.2s ease, top 0.25s ease;
+}
+.nav-toggle .bar:nth-child(1) { top: 14px; }
+.nav-toggle .bar:nth-child(2) { top: 21px; }
+.nav-toggle .bar:nth-child(3) { top: 28px; }
+.nav-toggle.open .bar:nth-child(1) { top: 21px; transform: rotate(45deg); }
+.nav-toggle.open .bar:nth-child(2) { opacity: 0; }
+.nav-toggle.open .bar:nth-child(3) { top: 21px; transform: rotate(-45deg); }
 
 /* ---------- HERO ---------- */
 
@@ -571,44 +606,48 @@ nav a.nav-contact:hover { background: #333333; }
   .steps-grid { grid-template-columns: repeat(2, 1fr); }
   .contact-layout { grid-template-columns: 1fr; }
 
-  /* Mobile: a scrollable tab bar replaces the Menu button */
-  header { flex-wrap: wrap; row-gap: 10px; padding-bottom: 0; }
+  /* Mobile: hamburger button opens a floating dropdown card */
+  .nav-toggle { display: block; flex: 0 0 auto; }
+  header { margin: 10px 3% 0; top: 10px; padding: 10px 12px 10px 14px; border-radius: 16px; }
   nav {
-    position: relative;
-    flex: 0 0 calc(100% + 16vw);
+    display: none;
+    position: absolute;
+    top: calc(100% + 8px);
+    left: 0;
+    right: 0;
+    flex-direction: column;
+    align-items: stretch;
     flex-wrap: nowrap;
     gap: 4px;
-    margin: 0 -8vw;
-    padding: 0 8vw;
-    overflow-x: auto;
-    overflow-y: hidden;
-    scrollbar-width: none;
-    -webkit-overflow-scrolling: touch;
-    scroll-behavior: smooth;
+    padding: 16px;
+    background: var(--white);
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    box-shadow: 0 18px 50px rgba(0, 0, 0, 0.14);
+    transform-origin: top center;
+    animation: menu-in 0.2s ease;
   }
-  nav::-webkit-scrollbar { display: none; }
+  nav.open { display: flex; }
   nav a,
   nav a.nav-contact {
-    flex: 0 0 auto;
-    padding: 12px 14px;
-    font-size: 14px;
+    padding: 13px 16px;
+    font-size: 15px;
     font-weight: 600;
-    color: #666666 !important;
-    background: none;
-    border-radius: 0;
-    border-bottom: 2px solid transparent;
-    white-space: nowrap;
-  }
-  nav a:hover, nav a.nav-contact:hover { background: none; color: var(--ink) !important; }
-  nav a.active, nav a.active.nav-contact {
     color: var(--ink) !important;
-    border-bottom-color: var(--black);
+    background: none;
+    border-radius: 10px;
   }
+  nav a:hover, nav a.nav-contact:hover { background: var(--soft); }
+  nav a.active, nav a.active.nav-contact { background: #ececec; }
+}
+
+@keyframes menu-in {
+  from { opacity: 0; transform: translateY(-6px); }
+  to { opacity: 1; transform: translateY(0); }
 }
 
 @media (max-width: 600px) {
-  header { padding: 14px 6% 0; }
-  nav { flex-basis: calc(100% + 12vw); margin: 0 -6vw; padding: 0 6vw; }
+  header { margin: 8px 8px 0; top: 8px; }
   .content-grid { grid-template-columns: 1fr; }
   .page-hero { padding: 65px 6% 45px; }
   .content-section { padding: 40px 6% 60px; }
