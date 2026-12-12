@@ -62,6 +62,29 @@ document.addEventListener("DOMContentLoaded", function () {
     });
   }
 
+  /* Top bar: slides away while scrolling down the page, returns on the way back up */
+  var bar = document.querySelector("header");
+  if (bar) {
+    var lastY = window.pageYOffset;
+    var ticking = false;
+    function updateBar() {
+      var y = Math.max(window.pageYOffset, 0);
+      var delta = y - lastY;
+      var menuOpen = nav && nav.classList.contains("open");
+      if (y <= 10 || delta < -6 || menuOpen) {
+        bar.classList.remove("header-hidden");
+      } else if (delta > 6 && y > bar.offsetHeight) {
+        bar.classList.add("header-hidden");
+      }
+      if (Math.abs(delta) > 6 || y <= 10) lastY = y;
+      ticking = false;
+    }
+    window.addEventListener("scroll", function () {
+      if (!ticking) { ticking = true; window.requestAnimationFrame(updateBar); }
+    }, { passive: true });
+    bar.addEventListener("focusin", function () { bar.classList.remove("header-hidden"); });
+  }
+
   /* Contact form: opens the visitor's email app with the message filled in,
      so no enquiry is lost while no form backend is connected. */
   var form = document.getElementById("contactForm");
