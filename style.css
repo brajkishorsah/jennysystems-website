@@ -82,13 +82,9 @@ header.header-hidden { transform: translateY(-100%); box-shadow: none; }
 .logo {
   width: 34px;
   height: 34px;
-  display: grid;
-  place-items: center;
-  background: var(--black);
-  color: var(--white);
+  display: block;
+  flex: 0 0 auto;
   border-radius: 8px;
-  font-size: 17px;
-  font-weight: 800;
 }
 
 nav {
@@ -521,7 +517,6 @@ nav a.nav-contact:hover { background: #333333; }
 }
 
 .footer-logo { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; color: var(--white); }
-.footer-logo .logo { background: var(--white); color: var(--black); }
 .footer-logo strong { font-size: 18px; letter-spacing: -0.3px; }
 
 .footer-brand { max-width: 340px; }
