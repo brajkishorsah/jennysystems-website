@@ -60,10 +60,10 @@ document.addEventListener("DOMContentLoaded", function () {
 
       var status = document.getElementById("formMessage");
       status.textContent =
-        "Opening your email app. If nothing opens, please write to contact@intellisoftinfra.com.";
+        "Opening your email app. If nothing opens, please write to contact@jennysystems.com.";
 
       window.location.href =
-        "mailto:contact@intellisoftinfra.com" +
+        "mailto:contact@jennysystems.com" +
         "?subject=" + encodeURIComponent(f["subject"].value + " - Website Enquiry") +
         "&body=" + encodeURIComponent(body);
     });

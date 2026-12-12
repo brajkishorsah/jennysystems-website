@@ -1,5 +1,5 @@
 /* ==========================================================
-   IntelliSoft Infra – shared stylesheet (black & white)
+   Jenny Systems – shared stylesheet (black & white)
    ========================================================== */
 
 :root {
@@ -79,7 +79,8 @@ header {
   background: var(--black);
   color: var(--white);
   border-radius: 8px;
-  font-size: 16px;
+  font-size: 17px;
+  font-weight: 800;
 }
 
 nav {
@@ -484,36 +485,91 @@ nav a.nav-contact:hover { background: #333333; }
 
 /* ---------- FOOTER ---------- */
 
-.site-footer { background: var(--black); color: var(--white); padding: 45px 8% 20px; }
+.site-footer { background: var(--black); color: var(--white); padding: 60px 8% 22px; }
 
 .footer-content {
   display: grid;
-  grid-template-columns: 1.4fr 1.6fr 1fr;
+  grid-template-columns: 1.6fr 1fr 1.2fr 1fr;
   align-items: start;
-  gap: 35px;
+  gap: 40px;
   max-width: 1200px;
   margin: auto;
 }
-.footer-brand { max-width: 330px; }
-.footer-brand strong { font-size: 18px; }
-.footer-brand p { color: #aaaaaa; font-size: 13px; line-height: 1.7; }
 
-.footer-links { display: flex; flex-wrap: wrap; gap: 15px 18px; margin-top: 16px; max-width: 420px; }
-.footer-links a { color: #cccccc; text-decoration: none; font-size: 13px; }
-.footer-links a:hover { color: var(--white); }
+.footer-logo { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; color: var(--white); }
+.footer-logo .logo { background: var(--white); color: var(--black); }
+.footer-logo strong { font-size: 18px; letter-spacing: -0.3px; }
+
+.footer-brand { max-width: 340px; }
+.footer-brand p { color: #aaaaaa; font-size: 13px; line-height: 1.7; margin: 14px 0 0; }
+.footer-brand .footer-tagline { color: var(--white); font-weight: 600; }
+.footer-mail {
+  display: inline-block;
+  margin-top: 16px;
+  color: var(--white);
+  font-size: 13px;
+  font-weight: 600;
+  text-decoration: none;
+  border-bottom: 1px solid #555555;
+  padding-bottom: 2px;
+}
+.footer-mail:hover { border-color: var(--white); }
+
+.footer-heading {
+  margin: 0;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: #888888;
+}
+
+.footer-links { display: flex; flex-direction: column; gap: 11px; margin-top: 18px; }
+.footer-links a { color: #cccccc; text-decoration: none; font-size: 13px; transition: color 0.2s; }
+.footer-links a:hover { color: var(--white); text-decoration: underline; }
+.site-footer a:focus-visible { outline-color: var(--white); }
 
 .footer-bottom {
   max-width: 1200px;
-  margin: 30px auto 0;
-  padding-top: 18px;
+  margin: 45px auto 0;
+  padding-top: 20px;
   border-top: 1px solid #333333;
   color: #999999;
   font-size: 12px;
   display: flex;
   justify-content: space-between;
+  align-items: center;
   flex-wrap: wrap;
   gap: 12px;
 }
+.back-to-top { color: #cccccc; text-decoration: none; font-weight: 600; }
+.back-to-top:hover { color: var(--white); }
+
+/* ---------- PROCESS STEPS ---------- */
+
+.steps-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
+.step-card {
+  padding: 28px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--soft);
+}
+.step-number { display: block; font-size: 11px; font-weight: 700; letter-spacing: 2px; color: var(--muted); margin-bottom: 16px; }
+.step-card h3 { font-size: 19px; margin: 0 0 10px; }
+.step-card p { color: #666666; font-size: 14px; line-height: 1.8; margin: 0; }
+
+/* ---------- CONTACT EXTRAS / FAQ ---------- */
+
+.contact-list { margin: 0; padding-left: 20px; color: #cccccc; font-size: 14px; line-height: 1.9; }
+
+.faq { max-width: 760px; margin: 0 auto; display: grid; gap: 12px; }
+.faq details { border: 1px solid var(--line); border-radius: 10px; padding: 0 22px; background: var(--white); }
+.faq details[open] { border-color: var(--black); }
+.faq summary { cursor: pointer; padding: 18px 0; font-weight: 600; font-size: 15px; list-style: none; display: flex; justify-content: space-between; gap: 16px; }
+.faq summary::-webkit-details-marker { display: none; }
+.faq summary::after { content: "+"; font-size: 20px; line-height: 1; color: var(--muted); }
+.faq details[open] summary::after { content: "\2212"; }
+.faq p { margin: 0 0 20px; color: #666666; font-size: 14px; line-height: 1.8; }
 
 /* ---------- RESPONSIVE ---------- */
 
@@ -523,7 +579,9 @@ nav a.nav-contact:hover { background: #333333; }
 
 @media (max-width: 800px) {
   .footer-content { grid-template-columns: 1fr 1fr; }
+  .footer-brand { grid-column: 1 / -1; max-width: none; }
   .content-grid { grid-template-columns: repeat(2, 1fr); }
+  .steps-grid { grid-template-columns: repeat(2, 1fr); }
   .contact-layout { grid-template-columns: 1fr; }
 
   .nav-toggle { display: inline-block; }
@@ -551,6 +609,8 @@ nav a.nav-contact:hover { background: #333333; }
   .legal-content { padding: 25px 6% 60px; }
   .contact-panel, .contact-form-panel { padding: 25px; }
   .footer-content { grid-template-columns: 1fr; }
+  .steps-grid { grid-template-columns: 1fr; }
+  .site-footer { padding-top: 45px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
