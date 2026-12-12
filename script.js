@@ -1,6 +1,6 @@
 document.addEventListener("DOMContentLoaded", function () {
   /* Highlight the current page in the main navigation using clean URLs */
-  var currentPath = window.location.pathname.replace(/\\/+/g, "/");
+  var currentPath = window.location.pathname.replace(/[\\/]+/g, "/");
   if (currentPath.length > 1 && currentPath.endsWith("/")) {
     currentPath = currentPath.slice(0, -1);
   }
@@ -31,14 +31,11 @@ document.addEventListener("DOMContentLoaded", function () {
     el.textContent = new Date().getFullYear();
   });
 
-  /* Mobile menu */
-  var toggle = document.querySelector(".nav-toggle");
-  var nav = document.getElementById("main-nav");
-  if (toggle && nav) {
-    toggle.addEventListener("click", function () {
-      var open = nav.classList.toggle("open");
-      toggle.setAttribute("aria-expanded", open ? "true" : "false");
-    });
+  /* Mobile tab bar: bring the active tab into view */
+  var tabs = document.getElementById("main-nav");
+  var activeTab = tabs && tabs.querySelector("a.active");
+  if (activeTab && tabs.scrollWidth > tabs.clientWidth) {
+    tabs.scrollLeft = activeTab.offsetLeft - (tabs.clientWidth - activeTab.offsetWidth) / 2;
   }
 
   /* Contact form: opens the visitor's email app with the message filled in,

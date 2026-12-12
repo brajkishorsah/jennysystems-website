@@ -108,19 +108,6 @@ nav a.nav-contact {
 }
 nav a.nav-contact:hover { background: #333333; }
 
-.nav-toggle {
-  display: none;
-  background: none;
-  border: 1px solid var(--line);
-  border-radius: 6px;
-  padding: 8px 12px;
-  font: inherit;
-  font-size: 13px;
-  font-weight: 600;
-  cursor: pointer;
-  color: var(--ink);
-}
-
 /* ---------- HERO ---------- */
 
 .page-hero {
@@ -584,23 +571,44 @@ nav a.nav-contact:hover { background: #333333; }
   .steps-grid { grid-template-columns: repeat(2, 1fr); }
   .contact-layout { grid-template-columns: 1fr; }
 
-  .nav-toggle { display: inline-block; }
-  header { flex-wrap: wrap; }
+  /* Mobile: a scrollable tab bar replaces the Menu button */
+  header { flex-wrap: wrap; row-gap: 10px; padding-bottom: 0; }
   nav {
-    display: none;
-    width: 100%;
-    flex-direction: column;
-    align-items: stretch;
-    gap: 0;
-    padding-top: 10px;
+    position: relative;
+    flex: 0 0 calc(100% + 16vw);
+    flex-wrap: nowrap;
+    gap: 4px;
+    margin: 0 -8vw;
+    padding: 0 8vw;
+    overflow-x: auto;
+    overflow-y: hidden;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+    scroll-behavior: smooth;
   }
-  nav.open { display: flex; }
-  nav a { padding: 12px 4px; border-top: 1px solid var(--line); font-size: 15px; }
-  nav a.nav-contact { margin-top: 10px; text-align: center; border-top: 0; }
+  nav::-webkit-scrollbar { display: none; }
+  nav a,
+  nav a.nav-contact {
+    flex: 0 0 auto;
+    padding: 12px 14px;
+    font-size: 14px;
+    font-weight: 600;
+    color: #666666 !important;
+    background: none;
+    border-radius: 0;
+    border-bottom: 2px solid transparent;
+    white-space: nowrap;
+  }
+  nav a:hover, nav a.nav-contact:hover { background: none; color: var(--ink) !important; }
+  nav a.active, nav a.active.nav-contact {
+    color: var(--ink) !important;
+    border-bottom-color: var(--black);
+  }
 }
 
 @media (max-width: 600px) {
-  header { padding: 14px 6%; }
+  header { padding: 14px 6% 0; }
+  nav { flex-basis: calc(100% + 12vw); margin: 0 -6vw; padding: 0 6vw; }
   .content-grid { grid-template-columns: 1fr; }
   .page-hero { padding: 65px 6% 45px; }
   .content-section { padding: 40px 6% 60px; }
